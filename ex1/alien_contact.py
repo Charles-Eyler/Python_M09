@@ -28,7 +28,7 @@ class AlienContact(BaseModel):
     def restrictions(cls, model) -> AlienContact:
         print(model.contact_id.startswith("AC"))
         if model.contact_id.startswith("AC") is False:
-            raise PCE("[Incorrect registry format]",
+            raise PCE("[Incorrect registry format]:",
                       "The observatory registry of alien "
                       "contacts required that all contact "
                       "types ID start with \'AC\'. "
@@ -36,7 +36,7 @@ class AlienContact(BaseModel):
                       "your report with this format.")
         if model.contact_type == "physical":
             if model.is_verified is False:
-                raise PCE("[Not verified]",
+                raise PCE("[Not verified]:",
                           "The observatory standards state "
                           "that all physical contacts need to "
                           "be verified to minimize the spread of "
@@ -50,7 +50,7 @@ class AlienContact(BaseModel):
                           "valid contact report.")
         if model.signal_strength > 7.0:
             if model.message_recieved is None:
-                raise PCE("[Message requires]",
+                raise PCE("[Message requires]:",
                           "This is a strong signal!!! By the "
                           "observatory standards "
                           "strong signals should "
@@ -90,4 +90,4 @@ if __name__ == "__main__":
                                      Duration=45,
                                      Witnesses=5)
     except ValidationError as e:
-        print(e.errors()[0]["msg"])
+        print(e.errors()[0]["type"], e.errors()[0]["msg"])
