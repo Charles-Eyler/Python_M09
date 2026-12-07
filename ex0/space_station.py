@@ -18,25 +18,25 @@ if __name__ == "__main__":
     print("Space Station Data Validation")
     print("========================================")
     print("valid station created:")
-    internationalSS = SpaceStation(ID="ISS001",
-                                   Name="International Space Station",
-                                   Crew=6, Power=85.5, Oxygen=92.3,
-                                   last_maintenance=date(2026, 8, 13),
-                                   status=True)
-    print("ID:", internationalSS.station_id)
-    print("Name:", internationalSS.name)
-    print("Crew:", internationalSS.crew_size)
-    print("Power:", internationalSS.power_level)
-    print("Oxygen:", internationalSS.oxygen_level)
-    print("Status:", "Operacional" if internationalSS.is_operational
+    iss = SpaceStation(ID="ISS001",
+                       Name="International Space Station",
+                       Crew=6, Power=85.5, Oxygen=92.3,
+                       last_maintenance=date(2026, 8, 13),
+                       status=True)
+    print("ID:", iss.station_id)
+    print("Name:", iss.name)
+    print("Crew:", iss.crew_size)
+    print("Power:", iss.power_level)
+    print("Oxygen:", iss.oxygen_level)
+    print("Status:", "Operacional" if iss.is_operational
           is True else "Not operacional")
     print("========================================")
     print("Expected validation error:")
     try:
-        americanSS = SpaceStation(ID="ASS001",
-                                  Name="American Space Station",
-                                  Crew=30, Power=85.5, Oxygen=92.3,
-                                  last_maintenance=date(2026, 8, 13),
-                                  status=True)
+        ass = SpaceStation(ID="ASS001",
+                           Name="American Space Station",
+                           Crew=30, Power=85.5, Oxygen=92.3,
+                           last_maintenance=date(2026, 8, 13),
+                           status=True)
     except ValidationError as e:
         print(e.errors()[0]["msg"])

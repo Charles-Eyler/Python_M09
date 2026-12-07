@@ -8,11 +8,11 @@ from annotated_types import Len
 
 
 class Rank(str, Enum):
-    cadet = "cadet"
-    officer = "officer"
-    lieutenant = "lieutenant"
-    captain = "captian"
-    commander = "commander"
+    CADET = "cadet"
+    OFFICER = "officer"
+    LIEUTENANT = "lieutenant"
+    CAPTAIN = "captain"
+    COMMANDER = "commander"
 
 
 class CrewMember(BaseModel):
@@ -48,7 +48,8 @@ class SpaceMission(BaseModel):
                       "with \'M\'. Please change the mission ID and "
                       "re-submit this registry.")
         for member in model.crew:
-            if member.rank == Rank.commander or member.rank == Rank.captain:
+            # if member.rank == Rank.COMMANDER or member.rank == Rank.CAPTAIN:
+            if member.rank in [Rank.COMMANDER, Rank.CAPTAIN]:
                 authority_check = True
         if authority_check is False:
             raise PCE("[Insufficient credentials]:",
@@ -80,17 +81,17 @@ if __name__ == "__main__":
     print("Valid mission created:")
     crew_member_one = CrewMember(ID="243142",
                                  name="Sarah Connor",
-                                 rank=Rank.commander, age=60,
+                                 rank=Rank.COMMANDER, age=60,
                                  specialization="Mission Command",
                                  years_experience=10)
     crew_member_two = CrewMember(ID="243143",
                                  name="John Smith",
-                                 rank=Rank.lieutenant,
+                                 rank=Rank.LIEUTENANT,
                                  age=55, specialization="Navigation",
                                  years_experience=7)
     crew_member_three = CrewMember(ID="243144",
                                    name="Alice Johnson",
-                                   rank=Rank.officer,
+                                   rank=Rank.OFFICER,
                                    age=54,
                                    specialization="Engeneering",
                                    years_experience=8)
@@ -121,17 +122,17 @@ if __name__ == "__main__":
     try:
         crew_member_one = CrewMember(ID="243142",
                                      name="Sarah Connor",
-                                     rank=Rank.commander, age=60,
+                                     rank=Rank.COMMANDER, age=60,
                                      specialization="Mission Command",
                                      years_experience=10)
         crew_member_two = CrewMember(ID="243143",
                                      name="John Smith",
-                                     rank=Rank.lieutenant,
+                                     rank=Rank.LIEUTENANT,
                                      age=55, specialization="Navigation",
                                      years_experience=7)
         crew_member_three = CrewMember(ID="243144",
                                        name="Alice Johnson",
-                                       rank=Rank.officer,
+                                       rank=Rank.OFFICER,
                                        age=54,
                                        specialization="Engeneering",
                                        years_experience=8)
